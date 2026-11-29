@@ -1,0 +1,18 @@
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.db
+*.db-*
+.sql_app.db
+.git
+.gitignore
+.idea
+*.iml
+README_backend.md
+REDIS_ASYNCIO_LEARNING.md
+folder structure.md
+login_service

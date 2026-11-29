@@ -3,24 +3,11 @@ from typing import Optional
 
 from sqlalchemy import BigInteger, Boolean, DateTime, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, declared_attr, mapped_column, relationship
-
+from doc_processing.doc_models import Workflow
+from database import Base
 
 def _utc_now() -> datetime:
     return datetime.now(timezone.utc)
-
-
-class Base(DeclarativeBase):
-    """
-    SQLAlchemy 2.0 DeclarativeBase.
-    All ORM models inherit this — Alembic reads Base.metadata.
-    """
-
-    @declared_attr.directive
-    def __tablename__(cls) -> str:
-        return cls.__name__.lower()
-
-    created_at: Mapped[Optional[datetime]] = mapped_column(default=_utc_now)
-
 
 class User(Base):
     __tablename__ = "users"

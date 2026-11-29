@@ -14,6 +14,7 @@ from backend.k8s.k8s_service import K8sService
 from backend.products.product_service import ProductService
 from backend.purchases.purchase_service import PurchaseService
 from backend.redis_app.adapters import RedisAdapters
+from doc_processing.doc_service import DocService
 
 
 def get_redis_adapters(request: Request) -> RedisAdapters | None:
@@ -22,8 +23,8 @@ def get_redis_adapters(request: Request) -> RedisAdapters | None:
 
 
 def _build_purchase_service(
-    db: AsyncSession,
-    adapters: RedisAdapters | None,
+        db: AsyncSession,
+        adapters: RedisAdapters | None,
 ) -> PurchaseService:
     """Inject Redis adapter instance into Purchase Service"""
     return PurchaseService(
@@ -35,8 +36,8 @@ def _build_purchase_service(
 
 
 def get_product_service(
-    db: AsyncSession = Depends(get_db),
-    adapters: RedisAdapters | None = Depends(get_redis_adapters),
+        db: AsyncSession = Depends(get_db),
+        adapters: RedisAdapters | None = Depends(get_redis_adapters),
 ) -> ProductService:
     return ProductService(
         db_session=db,
@@ -44,9 +45,18 @@ def get_product_service(
     )
 
 
+def get_doc_service(
+        db: AsyncSession = Depends(get_db),
+        adapters: RedisAdapters | None = Depends(get_redis_adapters),
+) -> DocService:
+    return DocService(
+        db_session=db
+    )
+
+
 def get_purchase_service(
-    db: AsyncSession = Depends(get_db),
-    adapters: RedisAdapters | None = Depends(get_redis_adapters),
+        db: AsyncSession = Depends(get_db),
+        adapters: RedisAdapters | None = Depends(get_redis_adapters),
 ) -> PurchaseService:
     return PurchaseService(
         db_session=db,
@@ -57,8 +67,8 @@ def get_purchase_service(
 
 
 def get_card_service(
-    db: AsyncSession = Depends(get_db),
-    adapters: RedisAdapters | None = Depends(get_redis_adapters),
+        db: AsyncSession = Depends(get_db),
+        adapters: RedisAdapters | None = Depends(get_redis_adapters),
 ) -> CardService:
     purchase_service = _build_purchase_service(db, adapters)
     return CardService(
@@ -71,7 +81,7 @@ def get_card_service(
 
 
 def get_card_event_stream(
-    adapters: RedisAdapters | None = Depends(get_redis_adapters),
+        adapters: RedisAdapters | None = Depends(get_redis_adapters),
 ) -> CardEventStream | None:
     return adapters.card_event_stream if adapters else None
 
@@ -81,9 +91,9 @@ def get_k8s_cluster_gateway() -> K8sClusterGateway:
 
 
 def get_dependency_health_checker(
-    request: Request,
-    db: AsyncSession = Depends(get_db),
-    adapters: RedisAdapters | None = Depends(get_redis_adapters),
+        request: Request,
+        db: AsyncSession = Depends(get_db),
+        adapters: RedisAdapters | None = Depends(get_redis_adapters),
 ) -> DependencyHealthChecker:
     redis_client = getattr(request.app.state, "redis", None)
     redis_ping = None
@@ -110,11 +120,10 @@ def get_dependency_health_checker(
 
 
 def get_k8s_service(
-    health_checker: DependencyHealthChecker = Depends(get_dependency_health_checker),
-    cluster_gateway: K8sClusterGateway = Depends(get_k8s_cluster_gateway),
+        health_checker: DependencyHealthChecker = Depends(get_dependency_health_checker),
+        cluster_gateway: K8sClusterGateway = Depends(get_k8s_cluster_gateway),
 ) -> K8sService:
     return K8sService(
         health_checker=health_checker,
         cluster_gateway=cluster_gateway,
     )
-

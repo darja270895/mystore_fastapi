@@ -29,12 +29,14 @@ Multi-worker notes (SQLite):
 '''
 
 from collections.abc import AsyncGenerator
+from datetime import datetime, timezone
+from typing import Optional
 
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, declared_attr
 from sqlalchemy.pool import NullPool
-
-from backend.config import settings
+from config import settings
 
 engine = create_async_engine(
     settings.SQLALCHEMY_DATABASE_URL,
@@ -43,6 +45,8 @@ engine = create_async_engine(
     connect_args={"timeout": 30},
 )
 
+def _utc_now() -> datetime:
+    return datetime.now(timezone.utc)
 
 @event.listens_for(engine.sync_engine, "connect")
 def _sqlite_on_connect(dbapi_connection, _connection_record) -> None:
@@ -68,3 +72,15 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
     '''One AsyncSession per request never share across concurrent tasks'''
     async with AsyncSessionLocal() as session:
                 yield session
+
+class Base(DeclarativeBase):
+    """
+    SQLAlchemy 2.0 DeclarativeBase.
+    All ORM models inherit this — Alembic reads Base.metadata.
+    """
+
+    @declared_attr.directive
+    def __tablename__(cls) -> str:
+        return cls.__name__.lower()
+
+    created_at: Mapped[Optional[datetime]] = mapped_column(default=_utc_now)

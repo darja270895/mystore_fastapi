@@ -3,14 +3,9 @@
   <component name="NewModuleRootManager" inherit-compiler-output="true">
     <exclude-output />
     <content url="file://$MODULE_DIR$">
-      <excludeFolder url="file://$MODULE_DIR$/backend/.fastapienv/Include" />
-      <excludeFolder url="file://$MODULE_DIR$/backend/.fastapienv/Lib" />
-      <excludeFolder url="file://$MODULE_DIR$/backend/.fastapienv/Scripts" />
-      <excludeFolder url="file://$MODULE_DIR$/backend/.newenv/Include" />
-      <excludeFolder url="file://$MODULE_DIR$/backend/.newenv/Lib" />
-      <excludeFolder url="file://$MODULE_DIR$/backend/.newenv/Scripts" />
+      <sourceFolder url="file://$MODULE_DIR$/backend" isTestSource="false" />
     </content>
-    <orderEntry type="jdk" jdkName="Python 3.12.8 virtualenv (smart-pdf-service)" jdkType="Python SDK" />
+    <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>

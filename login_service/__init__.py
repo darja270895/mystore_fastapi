@@ -1,0 +1,1 @@
+"""Standalone login / auth microservice."""

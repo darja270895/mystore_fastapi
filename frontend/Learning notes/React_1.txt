@@ -1,0 +1,27 @@
+**Object spread operator (деструктуризация)
+
+<PurchasesListItem {...item} />
+
+*Частичная деструктуризация - вытаскиваем только поле id, все остальные поля объединяем в 'itemProps':
+
+const {id, ...itemProps} = item;
+
+** Алгоритм согласования
+Для оптимизации скорости работы приложения (чтобы React не обновлял всё DOM дерево компонентов)
+React обновляет элементы с помощью алгоритма согласования и смотрит на key каждого элемента перед обновлением
+
+<PurchasesListItem key={id} {...itemProps} />
+
+*** JS ***
+data.map((item, ind) => ())
+ind - всегда уникальный индекс элемента в map
+*** JS ***
+
+** Состояние компонентов
+React Hooks*
+setState - in Class components
+
+
+**События
+onCLick
+onChange

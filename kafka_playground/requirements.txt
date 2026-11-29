@@ -1,0 +1,6 @@
+# Playground-only dependencies. Install into a SEPARATE venv so backend/requirements.txt stays untouched:
+#   python -m venv kafka_playground/.venv
+#   kafka_playground/.venv/Scripts/Activate.ps1
+#   pip install -r kafka_playground/requirements.txt
+aiokafka>=0.12
+pydantic>=2.7
