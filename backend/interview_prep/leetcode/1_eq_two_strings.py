@@ -27,20 +27,20 @@ class Solution2:
             Solution - iterate backwards
         '''
 
-        s1 = len(str1) - 1 #add last pointer to str1
-        s2 = len(str2) - 1 ##add last pointer to str2
+        s1 = len(str1) - 1  # add last pointer to str1
+        s2 = len(str2) - 1  ##add last pointer to str2
 
-        while s1 >= 0 or s2 >= 0: #iterate over 2 lists in one WhileLoop
-            skip_str1 = 0 #flag to cut string in next iteration
-            while s1 >= 0: #while we hasn't reach end of string
+        while s1 >= 0 or s2 >= 0:  # iterate over 2 lists in one WhileLoop
+            skip_str1 = 0  # flag to cut string in next iteration
+            while s1 >= 0:  # while we hasn't reach end of string
                 if str1[s1] == '#':
-                    skip_str1 += 1 #if symbol # - mark flag to cut string in next iteration
-                    s1 -= 1 #next symbol from end
-                elif skip_str1 > 0: #if flag
-                    skip_str1 -= 1 #remove flag
-                    s1 -= 1 #and cut string to 1 from end
+                    skip_str1 += 1  # if symbol # - mark flag to cut string in next iteration
+                    s1 -= 1  # next symbol from end
+                elif skip_str1 > 0:  # if flag
+                    skip_str1 -= 1  # remove flag
+                    s1 -= 1  # and cut string to 1 from end
                 else:
-                    break #if letter is ok - break loop and compare
+                    break  # if letter is ok - break loop and compare
 
             skip_str2 = 0
             while s2 >= 0:
@@ -55,13 +55,13 @@ class Solution2:
 
             if s1 >= 0 and s2 >= 0:
                 if str1[s1] != str2[s2]:
-                    return False #first position where there is mismatch - return false and break loop
+                    return False  # first position where there is mismatch - return false and break loop
             elif s1 >= 0 or s2 >= 0:
-                return False #if length of 2 strings is not equal - consider it as False
-            s1 -= 1 #decrement
-            s2 -= 1 #decrement
+                return False  # if length of 2 strings is not equal - consider it as False
+            s1 -= 1  # decrement
+            s2 -= 1  # decrement
 
-        return True #if we haven't received any False yet - these Strings are equal
+        return True  # if we haven't received any False yet - these Strings are equal
 
 
 @pytest.fixture(params=[Solution1, Solution2], ids=[Solution1, Solution2])
